@@ -336,3 +336,35 @@ footer {
     color: var(--text-muted);
     font-size: 0.88rem;
 }
+/* Кнопка-ссылка внутри карточки проекта */
+.card-footer {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.project-link svg {
+    transition: transform 0.2s ease;
+}
+
+.project-link:hover {
+    color: #ffffff;
+}
+
+.project-link:hover svg {
+    transform: translate(3px, -3px);
+}

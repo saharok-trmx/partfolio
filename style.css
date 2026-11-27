@@ -323,23 +323,6 @@ textarea:focus {
     border-color: var(--accent);
 }
 
-.checkbox-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 14px;
-    background-color: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    margin-bottom: 10px;
-    cursor: pointer;
-    transition: border-color 0.2s;
-}
-
-.checkbox-item:hover {
-    border-color: var(--border-hover);
-}
-
 .total-box {
     margin-top: 24px;
     padding: 20px;

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказать — Линеев</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                ЛИНЕЕВ
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Главная</a>
+                <a href="portfolio.html">Работы</a>
+                <a href="about.html">О нас</a>
+                <a href="contact.html" class="active">Заказать</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <span class="badge">РАСЧЁТ И ЗАЯВКА</span>
+        <h1>Оформление проекта</h1>
+        <p class="lead">Выберите нужные модули в калькуляторе, чтобы прикинуть бюджет, и оставьте контакты для обсуждения деталей.</p>
+
+        <div class="split-layout">
+            <!-- Калькулятор -->
+            <div class="card">
+                <div>
+                    <h2>Калькулятор стоимости</h2>
+                    <div class="form-group">
+                        <label for="projectType">Тип проекта</label>
+                        <select id="projectType" onchange="calculateTotal()">
+                            <option value="5000">Telegram-бот (базовый функционал) — 5 000 ₽</option>
+                            <option value="12000">Telegram Mini App + Бот — 12 000 ₽</option>
+                            <option value="8000">Многостраничный веб-сайт — 8 000 ₽</option>
+                        </select>
+                    </div>
+
+                    <label style="display:block; font-size:0.9rem; color:var(--text-muted); margin-bottom:8px;">Дополнительные модули</label>
+
+                    <label class="checkbox-item">
+                        <span>Приём платежей (СБП / Stars / Крипто)</span>
+                        <input type="checkbox" class="addon" value="3000" onchange="calculateTotal()">
+                    </label>
+
+                    <label class="checkbox-item">
+                        <span>Админ-панель и статистика</span>
+                        <input type="checkbox" class="addon" value="2500" onchange="calculateTotal()">
+                    </label>
+
+                    <label class="checkbox-item">
+                        <span>Интеграция нейросети (AI-ассистент)</span>
+                        <input type="checkbox" class="addon" value="4000" onchange="calculateTotal()">
+                    </label>
+                </div>
+
+                <div class="total-box">
+                    <span style="color: var(--text-muted);">Ориентировочно:</span>
+                    <span class="total-price" id="totalDisplay">5 000 ₽</span>
+                </div>
+            </div>
+
+            <!-- Форма заявки -->
+            <div class="card">
+                <form id="orderForm" onsubmit="submitOrder(event)">
+                    <h2>Оставить заявку</h2>
+                    <div class="form-group">
+                        <label for="clientName">Ваше имя</label>
+                        <input type="text" id="clientName" placeholder="Иван" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientContact">Telegram или телефон</label>
+                        <input type="text" id="clientContact" placeholder="@username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientTask">Кратко о задаче</label>
+                        <textarea id="clientTask" rows="3" placeholder="Опишите, что нужно сделать..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Отправить заявку</button>
+                    <p id="formStatus" style="margin-top: 14px; font-size: 0.9rem; color: #a1a1aa; text-align: center;"></p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Линеев. Все права защищены.
+    </footer>
+
+    <script>
+    function calculateTotal() {
+        const basePrice = parseInt(document.getElementById('projectType').value);
+        const addons = document.querySelectorAll('.addon:checked');
+        let addonsSum = 0;
+        addons.forEach(item => {
+            addonsSum += parseInt(item.value);
+        });
+        const total = basePrice + addonsSum;
+        document.getElementById('totalDisplay').textContent = total.toLocaleString('ru-RU') + ' ₽';
+        return total;
+    }
+
+    function submitOrder(event) {
+        event.preventDefault();
+        const name = document.getElementById('clientName').value;
+        const contact = document.getElementById('clientContact').value;
+        const total = calculateTotal();
+
+        // Сохраняем черновик в LocalStorage браузера
+        localStorage.setItem('lineev_last_order', JSON.stringify({ name, contact, total }));
+
+        document.getElementById('formStatus').textContent =
+            `Спасибо, ${name}! Заявка на сумму ${total.toLocaleString('ru-RU')} ₽ сформирована.`;
+        event.target.reset();
+        calculateTotal();
+    }
+    </script>
+
+</body>
+</html>
